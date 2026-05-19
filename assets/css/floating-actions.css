@@ -1,0 +1,255 @@
+/* Floating booking button */
+.floating-booking {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 80;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: stretch;
+  transition: opacity .25s ease, transform .25s ease;
+}
+.floating-booking .fab-main {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 220px;
+  padding: 14px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(118,135,158,0.14);
+  background: rgba(255,255,255,0.88);
+  backdrop-filter: blur(16px) saturate(160%);
+  color: var(--directoire-blue);
+  box-shadow: 0 24px 60px rgba(112,129,156,0.18);
+  font-weight: 700;
+  letter-spacing: .03em;
+  transition: transform .25s ease, box-shadow .25s ease, opacity .25s ease;
+}
+.floating-booking .fab-main:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 30px 70px rgba(112,129,156,0.22);
+}
+.floating-booking .fab-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: inline-grid;
+  place-items: center;
+  color: white;
+  background: var(--gradient-accent);
+  box-shadow: 0 12px 28px rgba(54,95,151,0.22);
+  font-size: 1.05rem;
+}
+.floating-booking .fab-label {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+.floating-booking .fab-label small {
+  font-size: .7rem;
+  color: var(--muted);
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+.floating-booking .fab-panel {
+  display: grid;
+  gap: 10px;
+  padding: 14px;
+  border-radius: 24px;
+  border: var(--border-soft);
+  background: rgba(255,255,255,0.86);
+  backdrop-filter: blur(16px) saturate(160%);
+  box-shadow: var(--shadow-card);
+  opacity: 0;
+  transform: translateY(8px) scale(.98);
+  pointer-events: none;
+  transition: opacity .25s ease, transform .25s ease;
+}
+.floating-booking.open .fab-panel {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+.floating-booking .booking-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.95), rgba(248,251,255,0.95));
+  border: 1px solid rgba(118,135,158,0.12);
+  color: var(--ink);
+  font-weight: 600;
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+.floating-booking .booking-link:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 34px rgba(118,135,158,0.14);
+  border-color: rgba(99,197,218,0.22);
+}
+.floating-booking .booking-link span:last-child {
+  color: var(--directoire-blue);
+  font-size: .92rem;
+}
+.floating-booking.is-hidden {
+  opacity: 0;
+  transform: translateY(14px);
+  pointer-events: none;
+}
+@media (max-width: 720px) {
+  .floating-booking {
+    left: 14px;
+    right: 14px;
+    bottom: 14px;
+  }
+  .floating-booking .fab-main {
+    min-width: 0;
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* Floating quick actions */
+.floating-actions {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 85;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: stretch;
+  transition: opacity .25s ease, transform .25s ease;
+}
+.floating-actions .fa-main {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 228px;
+  padding: 14px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(118,135,158,0.14);
+  background: rgba(255,255,255,0.9);
+  backdrop-filter: blur(16px) saturate(160%);
+  color: var(--directoire-blue);
+  box-shadow: 0 24px 60px rgba(112,129,156,0.18);
+  font-weight: 700;
+  letter-spacing: .03em;
+  transition: transform .25s ease, box-shadow .25s ease, opacity .25s ease;
+}
+.floating-actions .fa-main:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 30px 70px rgba(112,129,156,0.22);
+}
+.floating-actions .fa-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: inline-grid;
+  place-items: center;
+  color: white;
+  background: var(--gradient-accent);
+  box-shadow: 0 12px 28px rgba(54,95,151,0.22);
+  font-size: 1.05rem;
+}
+.floating-actions .fa-label {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+.floating-actions .fa-label small {
+  font-size: .7rem;
+  color: var(--muted);
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+.floating-actions .fa-panel {
+  display: grid;
+  gap: 10px;
+  padding: 14px;
+  border-radius: 24px;
+  border: var(--border-soft);
+  background: rgba(255,255,255,0.88);
+  backdrop-filter: blur(16px) saturate(160%);
+  box-shadow: var(--shadow-card);
+  opacity: 0;
+  transform: translateY(8px) scale(.98);
+  pointer-events: none;
+  transition: opacity .25s ease, transform .25s ease;
+}
+.floating-actions.open .fa-panel {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+.floating-actions .action-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.95), rgba(248,251,255,0.95));
+  border: 1px solid rgba(118,135,158,0.12);
+  color: var(--ink);
+  font-weight: 600;
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+.floating-actions .action-link:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 34px rgba(118,135,158,0.14);
+  border-color: rgba(99,197,218,0.22);
+}
+.floating-actions .action-link .meta {
+  color: var(--directoire-blue);
+  font-size: .9rem;
+}
+.floating-actions .action-link.phone .meta { color: var(--simply-green); }
+.floating-actions .action-link.line .meta { color: #06c755; }
+.floating-actions .action-link.ig .meta { color: #dd2a7b; }
+.floating-actions .action-link.book .meta { color: var(--directoire-blue); }
+.floating-actions.is-hidden {
+  opacity: 0;
+  transform: translateY(14px);
+  pointer-events: none;
+}
+@media (max-width: 720px) {
+  .floating-actions {
+    left: 14px;
+    right: 14px;
+    bottom: 14px;
+  }
+  .floating-actions .fa-main {
+    min-width: 0;
+    width: 100%;
+    justify-content: center;
+  }
+}
+.parallax-carousel {
+  position: relative;
+  overflow: hidden;
+}
+
+.parallax-slides {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.parallax-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.parallax-slide.active {
+  opacity: 1;
+}
